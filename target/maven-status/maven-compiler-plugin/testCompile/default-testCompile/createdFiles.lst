@@ -1,0 +1,6 @@
+com\example\formation_devsecops\FormationDevsecopsApplicationTests.class
+com\example\formation_devsecops\controller\ProduitControllerTest.class
+com\example\formation_devsecops\controller\ProduitSecurityTest.class
+com\example\formation_devsecops\service\imp\ProduitServiceImplTest.class
+com\example\formation_devsecops\service\imp\ProduitServiceIntegrationTest.class
+com\example\formation_devsecops\bdd\ProduitStepDefinitions.class

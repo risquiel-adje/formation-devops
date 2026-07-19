@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Produit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.example.formation_devsecops.entity</a> &gt; <span class="el_source">Produit.java</span></div><h1>Produit.java</h1><pre class="source lang-java linenums">package com.example.formation_devsecops.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = &quot;produits&quot;)
+@Data            // Lombok : génère getters, setters, toString, equals, hashCode
+@NoArgsConstructor   // Lombok : constructeur vide (requis par JPA)
+@AllArgsConstructor  // Lombok : constructeur avec tous les champs
+@Builder             // Lombok : pattern Builder
+public class Produit {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;nom&quot;, nullable = false, length = 100)
+    private String nom;
+
+    @Column(name = &quot;description&quot;, length = 500)
+    private String description;
+
+    @Column(name = &quot;prix&quot;, nullable = false)
+    private Double prix;
+
+    @Column(name = &quot;stock&quot;, nullable = false)
+    private Integer stock;
+
+    @Column(name = &quot;categorie&quot;, length = 100)
+    private String categorie;
+
+    @Column(name = &quot;actif&quot;)
+    private Boolean actif = true;
+
+    @Column(name = &quot;date_creation&quot;, updatable = false)
+    private LocalDateTime dateCreation;
+
+    // Appelée automatiquement par JPA avant le premier INSERT
+    @PrePersist
+    protected void onCreate() {
+<span class="fc" id="L46">        this.dateCreation = LocalDateTime.now();</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">        if (this.actif == null) this.actif = true;</span>
+<span class="fc" id="L48">    }</span>
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
